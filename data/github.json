@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-18T13:32:27+00:00",
+  "generated_at": "2026-12-19T12:53:34+00:00",
   "user": "JayDS22",
   "domain_count": 9,
-  "repo_count": 83,
+  "repo_count": 84,
   "nodes": [
     {
       "id": "domain:computer-vision",
@@ -107,8 +107,8 @@
       "updated_at": "2026-05-17T03:36:26Z"
     },
     {
-      "id": "repo:apap-mcp-poc",
-      "name": "apap mcp poc",
+      "id": "repo:apap-mcp-service-layer",
+      "name": "apap mcp service layer",
       "type": "repo",
       "domain": "ml-general",
       "color": "#94a3b8",
@@ -116,8 +116,8 @@
       "stars": 1,
       "language": "TypeScript",
       "description": "POC: Shared service layer refactor for APAP/MCP server",
-      "url": "https://github.com/JayDS22/apap-mcp-poc",
-      "updated_at": "2026-09-01T13:40:57Z"
+      "url": "https://github.com/JayDS22/apap-mcp-service-layer",
+      "updated_at": "2026-12-19T00:50:37Z"
     },
     {
       "id": "repo:Blog_Generator",
@@ -133,8 +133,8 @@
       "updated_at": "2026-05-17T03:14:26Z"
     },
     {
-      "id": "repo:ChatGPT-Code-Review-GPT-Action",
-      "name": "ChatGPT Code Review GPT Action",
+      "id": "repo:codelens-gpt-action",
+      "name": "codelens gpt action",
       "type": "repo",
       "domain": "llm-agents",
       "color": "#22d3ee",
@@ -142,8 +142,8 @@
       "stars": 1,
       "language": "Python",
       "description": "CodeLens: Production-grade FastAPI + React GPT Action delivering AI-powered code reviews via GitHub API integration, GPT-4o-mini structured analysis with token-aware chunking, Redis-backed caching, SSE streaming, PostgreSQL persistence, Prometheus observability, and a complete OpenAPI 3.1 schema for ChatGPT GPT Store deployment.",
-      "url": "https://github.com/JayDS22/ChatGPT-Code-Review-GPT-Action",
-      "updated_at": "2026-05-17T03:36:10Z"
+      "url": "https://github.com/JayDS22/codelens-gpt-action",
+      "updated_at": "2026-12-19T00:50:38Z"
     },
     {
       "id": "repo:Driver-Behavior-Analytics-System",
@@ -263,8 +263,8 @@
       "updated_at": "2026-10-23T16:11:59Z"
     },
     {
-      "id": "repo:Vehicle-Durability-Forecasting-and-Predictive-Maintanence-System",
-      "name": "Vehicle Durability Forecasting and Predictive Maintanence System",
+      "id": "repo:vehicle-rul-forecasting",
+      "name": "vehicle rul forecasting",
       "type": "repo",
       "domain": "stats-bayesian",
       "color": "#facc15",
@@ -272,8 +272,8 @@
       "stars": 1,
       "language": "Python",
       "description": "ML-powered predictive maintenance system achieving $122.9M+ cost savings through vehicle durability forecasting (MAPE: 2.8%), customer complaint analysis (F1: 0.91), and survival modeling (C-index: 0.78) with automated SQL pipelines and Power BI reporting.",
-      "url": "https://github.com/JayDS22/Vehicle-Durability-Forecasting-and-Predictive-Maintanence-System",
-      "updated_at": "2026-10-23T16:11:40Z"
+      "url": "https://github.com/JayDS22/vehicle-rul-forecasting",
+      "updated_at": "2026-12-19T00:50:40Z"
     },
     {
       "id": "repo:5g-Service-and-Network-Orchestrator",
@@ -432,8 +432,8 @@
       "updated_at": "2026-05-17T03:04:38Z"
     },
     {
-      "id": "repo:comet-shaped-web-agent",
-      "name": "comet shaped web agent",
+      "id": "repo:claude-tool-use-eval",
+      "name": "claude tool use eval",
       "type": "repo",
       "domain": "llm-agents",
       "color": "#22d3ee",
@@ -441,8 +441,8 @@
       "stars": 0,
       "language": "Python",
       "description": "Playwright + CDP + Claude Sonnet 4.6 tool_use browser agent with a payload-classified permission layer and 6-axis eval harness",
-      "url": "https://github.com/JayDS22/comet-shaped-web-agent",
-      "updated_at": "2026-09-27T18:55:39Z"
+      "url": "https://github.com/JayDS22/claude-tool-use-eval",
+      "updated_at": "2026-12-19T00:50:36Z"
     },
     {
       "id": "repo:Credit-Risk-PD-LGD-EAD-Modeling-Platform",
@@ -692,8 +692,8 @@
       "updated_at": "2025-10-24T21:06:47Z"
     },
     {
-      "id": "repo:Industrial-Quality-Control-Computer-Vision-System-",
-      "name": "Industrial Quality Control Computer Vision System ",
+      "id": "repo:industrial-qc-computer-vision",
+      "name": "industrial qc computer vision",
       "type": "repo",
       "domain": "computer-vision",
       "color": "#7c5cff",
@@ -701,8 +701,8 @@
       "stars": 0,
       "language": "Python",
       "description": "Complete production-ready system achieving 94.2% accuracy with YOLOv8 + ResNet-50 ensemble, processing 500+ images/minute with <150ms inference time for automated defect detection in manufacturing environments.",
-      "url": "https://github.com/JayDS22/Industrial-Quality-Control-Computer-Vision-System-",
-      "updated_at": "2026-05-17T03:45:40Z"
+      "url": "https://github.com/JayDS22/industrial-qc-computer-vision",
+      "updated_at": "2026-12-19T00:50:41Z"
     },
     {
       "id": "repo:InfraRL",
@@ -913,8 +913,8 @@
       "updated_at": "2026-05-17T03:45:33Z"
     },
     {
-      "id": "repo:nvidia-semiconductor-mcp-agentic-platform",
-      "name": "nvidia semiconductor mcp agentic platform",
+      "id": "repo:nvidia-nim-mcp-agents",
+      "name": "nvidia nim mcp agents",
       "type": "repo",
       "domain": "llm-agents",
       "color": "#22d3ee",
@@ -922,8 +922,8 @@
       "stars": 0,
       "language": "Python",
       "description": "MCP-based multi-agent AI platform PoC for semiconductor manufacturing: wafer yield analysis, BOM verification, supplier risk. Reference for Enterprise Agentic AI Platform teams.",
-      "url": "https://github.com/JayDS22/nvidia-semiconductor-mcp-agentic-platform",
-      "updated_at": "2026-09-22T00:44:51Z"
+      "url": "https://github.com/JayDS22/nvidia-nim-mcp-agents",
+      "updated_at": "2026-12-19T00:50:39Z"
     },
     {
       "id": "repo:openai-evals-enterprise-pack",
@@ -1145,6 +1145,19 @@
       "description": "\ud83d\ude97 Advanced LSTM-based transportation demand forecasting achieving MAPE: 2.8% with multivariate time-series analysis \u26a1 Real-time prediction API with external regressors (weather, events) and statistical validation using Granger causality tests",
       "url": "https://github.com/JayDS22/Transportation_And_Demand_Forecasting",
       "updated_at": "2026-05-17T03:10:23Z"
+    },
+    {
+      "id": "repo:web-agent-rl",
+      "name": "web agent rl",
+      "type": "repo",
+      "domain": "ml-general",
+      "color": "#94a3b8",
+      "val": 3,
+      "stars": 0,
+      "language": "Python",
+      "description": "GRPO-trained small-model action policy for web navigation. Phase 1: Qwen2.5-1.5B LoRA on Mind2Web.",
+      "url": "https://github.com/JayDS22/web-agent-rl",
+      "updated_at": "2026-12-19T09:03:31Z"
     }
   ],
   "links": [
@@ -1161,7 +1174,7 @@
       "target": "domain:mlops-infra"
     },
     {
-      "source": "repo:apap-mcp-poc",
+      "source": "repo:apap-mcp-service-layer",
       "target": "domain:ml-general"
     },
     {
@@ -1169,7 +1182,7 @@
       "target": "domain:llm-agents"
     },
     {
-      "source": "repo:ChatGPT-Code-Review-GPT-Action",
+      "source": "repo:codelens-gpt-action",
       "target": "domain:llm-agents"
     },
     {
@@ -1209,7 +1222,7 @@
       "target": "domain:computer-vision"
     },
     {
-      "source": "repo:Vehicle-Durability-Forecasting-and-Predictive-Maintanence-System",
+      "source": "repo:vehicle-rul-forecasting",
       "target": "domain:stats-bayesian"
     },
     {
@@ -1261,7 +1274,7 @@
       "target": "domain:ml-general"
     },
     {
-      "source": "repo:comet-shaped-web-agent",
+      "source": "repo:claude-tool-use-eval",
       "target": "domain:llm-agents"
     },
     {
@@ -1341,7 +1354,7 @@
       "target": "domain:ml-general"
     },
     {
-      "source": "repo:Industrial-Quality-Control-Computer-Vision-System-",
+      "source": "repo:industrial-qc-computer-vision",
       "target": "domain:computer-vision"
     },
     {
@@ -1409,7 +1422,7 @@
       "target": "domain:time-series"
     },
     {
-      "source": "repo:nvidia-semiconductor-mcp-agentic-platform",
+      "source": "repo:nvidia-nim-mcp-agents",
       "target": "domain:llm-agents"
     },
     {
@@ -1479,6 +1492,10 @@
     {
       "source": "repo:Transportation_And_Demand_Forecasting",
       "target": "domain:time-series"
+    },
+    {
+      "source": "repo:web-agent-rl",
+      "target": "domain:ml-general"
     }
   ]
 }
