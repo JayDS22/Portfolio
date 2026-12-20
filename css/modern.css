@@ -328,16 +328,10 @@ a:hover { color: var(--text); }
   margin-bottom: 28px;
 }
 .eyebrow-dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 12px #4ade80;
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(0.85); }
+  background: var(--accent);
 }
 
 .hero h1 {
@@ -579,7 +573,7 @@ a:hover { color: var(--text); }
   grid-column: span 8;
   grid-row: span 2;
 }
-.projects-grid > .project-card:first-child .project-thumb { aspect-ratio: 16 / 10; }
+.projects-grid > .project-card:first-child .project-thumb { aspect-ratio: 16 / 10; max-height: 360px; }
 .projects-grid > .project-card:first-child .project-title { font-size: var(--text-2xl); }
 .projects-grid > .project-card:first-child .project-desc { font-size: var(--text-lg); }
 .projects-grid > .project-card:nth-child(2),
