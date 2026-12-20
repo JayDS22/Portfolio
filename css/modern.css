@@ -6,27 +6,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 :root {
-  /* Infrastructure lab notebook. Warm paper, oxidized teal, amber reserved for metrics. */
-  --bg: #f6f3ec;
-  --bg-elev: #fcfaf5;
-  --bg-elev-2: #efe9dc;
-  --surface: rgba(20, 26, 31, 0.04);
-  --surface-hover: rgba(20, 26, 31, 0.08);
-  --border: #e5dfd0;
-  --border-strong: #c8bfab;
+  /* Dark luxury. Near-black surfaces, warm off-white ink, one bright accent. */
+  --bg: #0a0a0a;
+  --bg-elev: #141414;
+  --bg-elev-2: #1c1c1c;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --border: #262626;
+  --border-strong: #3a3a3a;
 
-  --text: #141a1f;
-  --text-muted: #5a6670;
-  --text-dim: #8a8577;
+  --text: #f2f2f2;
+  --text-muted: #a1a1a1;
+  --text-dim: #6e6e6e;
 
-  --accent: #0b6e6e;
-  --accent-2: #b8731f;
-  --accent-3: #a2411c;
+  --accent: #00dc82;
+  --accent-2: #f2f2f2;
+  --accent-3: #ef4444;
 
   /* Gradients collapsed to solid accents so existing rules keep working unchanged. */
-  --gradient-primary: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
-  --gradient-warm: linear-gradient(135deg, #b8731f 0%, #b8731f 100%);
-  --gradient-text: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
+  --gradient-primary: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
+  --gradient-warm: linear-gradient(135deg, #f2f2f2 0%, #f2f2f2 100%);
+  --gradient-text: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
 
   --radius-sm: 2px;
   --radius: 4px;
@@ -67,30 +67,29 @@
    constellation / graph stages keep their own dark gradients regardless,
    so the site only really has one component palette to swap. */
 html[data-theme="dark"] {
-  --bg: #0f1419;
-  --bg-elev: #151b22;
-  --bg-elev-2: #1c232c;
-  --surface: rgba(255, 255, 255, 0.03);
-  --surface-hover: rgba(255, 255, 255, 0.06);
-  --border: #2a3038;
-  --border-strong: #3c424c;
+  /* Identical to :root (dark luxury is the default). Kept so saved-dark users do not regress. */
+}
+html[data-theme="light"] {
+  /* Opt-in warm paper fallback for users who toggle to light. */
+  --bg: #f6f3ec;
+  --bg-elev: #fcfaf5;
+  --bg-elev-2: #efe9dc;
+  --surface: rgba(20, 26, 31, 0.04);
+  --surface-hover: rgba(20, 26, 31, 0.08);
+  --border: #e5dfd0;
+  --border-strong: #c8bfab;
 
-  --text: #e8e4d8;
-  --text-muted: #a89b80;
-  --text-dim: #7a7265;
+  --text: #141a1f;
+  --text-muted: #5a6670;
+  --text-dim: #8a8577;
 
-  --accent: #2fb6b6;
-  --accent-2: #d99f3d;
-  --accent-3: #d96a3a;
+  --accent: #0b6e6e;
+  --accent-2: #b8731f;
+  --accent-3: #a2411c;
 
-  --gradient-primary: linear-gradient(135deg, #2fb6b6 0%, #2fb6b6 100%);
-  --gradient-warm: linear-gradient(135deg, #d99f3d 0%, #d99f3d 100%);
-  --gradient-text: linear-gradient(135deg, #2fb6b6 0%, #2fb6b6 100%);
-
-  --shadow-sm: 0 0 0 1px var(--border);
-  --shadow: 0 0 0 1px var(--border-strong);
-  --shadow-lg: 0 2px 0 var(--border-strong);
-  --glow: none;
+  --gradient-primary: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
+  --gradient-warm: linear-gradient(135deg, #b8731f 0%, #b8731f 100%);
+  --gradient-text: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
 }
 
 * {
@@ -833,9 +832,9 @@ html[data-theme="dark"] .featured-card-img--schematic { color: var(--text); }
   font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
   font-size: var(--text-2xs);
   font-weight: 500;
-  color: var(--accent-2);
-  background: rgba(184, 115, 31, 0.08);
-  border: 1px solid rgba(184, 115, 31, 0.28);
+  color: var(--accent);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
   padding: 3px 8px;
   border-radius: 2px;
   letter-spacing: 0.02em;
