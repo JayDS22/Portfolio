@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:53:34+00:00",
+  "generated_at": "2026-12-20T12:59:10+00:00",
   "user": "JayDS22",
   "domain_count": 9,
   "repo_count": 84,
@@ -107,34 +107,8 @@
       "updated_at": "2026-05-17T03:36:26Z"
     },
     {
-      "id": "repo:Transformer-based-Trajectory-Forecasting-system",
-      "name": "Transformer based Trajectory Forecasting system",
-      "type": "repo",
-      "domain": "computer-vision",
-      "color": "#7c5cff",
-      "val": 11,
-      "stars": 2,
-      "language": "Python",
-      "description": "Transformer + Diffusion (DDPM) architecture for multi-agent pedestrian trajectory forecasting with temporal self-attention, social cross-attention, and DDIM sampling - evaluated on ETH/UCY benchmark with ablation study",
-      "url": "https://github.com/JayDS22/Transformer-based-Trajectory-Forecasting-system",
-      "updated_at": "2026-05-17T03:36:30Z"
-    },
-    {
-      "id": "repo:vehicle-rul-forecasting",
-      "name": "Vehicle Durability Forecasting and Predictive Maintanence System",
-      "type": "repo",
-      "domain": "stats-bayesian",
-      "color": "#facc15",
-      "val": 11,
-      "stars": 2,
-      "language": "Python",
-      "description": "ML-powered predictive maintenance system achieving $122.9M+ cost savings through vehicle durability forecasting (MAPE: 2.8%), customer complaint analysis (F1: 0.91), and survival modeling (C-index: 0.78) with automated SQL pipelines and Power BI reporting.",
-      "url": "https://github.com/JayDS22/vehicle-rul-forecasting",
-      "updated_at": "2026-05-17T03:10:23Z"
-    },
-    {
       "id": "repo:apap-mcp-service-layer",
-      "name": "apap mcp poc",
+      "name": "apap mcp service layer",
       "type": "repo",
       "domain": "ml-general",
       "color": "#94a3b8",
@@ -143,7 +117,7 @@
       "language": "TypeScript",
       "description": "POC: Shared service layer refactor for APAP/MCP server",
       "url": "https://github.com/JayDS22/apap-mcp-service-layer",
-      "updated_at": "2026-09-01T13:40:57Z"
+      "updated_at": "2026-12-19T00:50:37Z"
     },
     {
       "id": "repo:Blog_Generator",
@@ -160,7 +134,7 @@
     },
     {
       "id": "repo:codelens-gpt-action",
-      "name": "ChatGPT Code Review GPT Action",
+      "name": "codelens gpt action",
       "type": "repo",
       "domain": "llm-agents",
       "color": "#22d3ee",
@@ -169,7 +143,7 @@
       "language": "Python",
       "description": "CodeLens: Production-grade FastAPI + React GPT Action delivering AI-powered code reviews via GitHub API integration, GPT-4o-mini structured analysis with token-aware chunking, Redis-backed caching, SSE streaming, PostgreSQL persistence, Prometheus observability, and a complete OpenAPI 3.1 schema for ChatGPT GPT Store deployment.",
       "url": "https://github.com/JayDS22/codelens-gpt-action",
-      "updated_at": "2026-05-17T03:36:10Z"
+      "updated_at": "2026-12-19T00:50:38Z"
     },
     {
       "id": "repo:Driver-Behavior-Analytics-System",
@@ -719,7 +693,7 @@
     },
     {
       "id": "repo:industrial-qc-computer-vision",
-      "name": "Industrial Quality Control Computer Vision System ",
+      "name": "industrial qc computer vision",
       "type": "repo",
       "domain": "computer-vision",
       "color": "#7c5cff",
@@ -728,7 +702,7 @@
       "language": "Python",
       "description": "Complete production-ready system achieving 94.2% accuracy with YOLOv8 + ResNet-50 ensemble, processing 500+ images/minute with <150ms inference time for automated defect detection in manufacturing environments.",
       "url": "https://github.com/JayDS22/industrial-qc-computer-vision",
-      "updated_at": "2026-05-17T03:45:40Z"
+      "updated_at": "2026-12-19T00:50:41Z"
     },
     {
       "id": "repo:InfraRL",
@@ -1198,14 +1172,6 @@
     {
       "source": "repo:Real-Time-Recommendation-Engine",
       "target": "domain:mlops-infra"
-    },
-    {
-      "source": "repo:Transformer-based-Trajectory-Forecasting-system",
-      "target": "domain:computer-vision"
-    },
-    {
-      "source": "repo:vehicle-rul-forecasting",
-      "target": "domain:stats-bayesian"
     },
     {
       "source": "repo:apap-mcp-service-layer",
