@@ -41,3 +41,48 @@
     init();
   }
 })();
+
+// Palette picker (temporary preview widget). Cycles accent color through
+// 5 options so the site owner can decide which to adopt. Winning palette
+// becomes the :root --accent; this picker gets removed in a follow-up commit.
+(function () {
+  const PALETTES = ['green', 'amber', 'cyan', 'violet', 'ultra'];
+  const root = document.documentElement;
+
+  function currentPalette() {
+    try {
+      const stored = localStorage.getItem('palette');
+      return PALETTES.indexOf(stored) >= 0 ? stored : 'green';
+    } catch (e) { return 'green'; }
+  }
+
+  function applyPalette(name) {
+    PALETTES.forEach(p => root.classList.remove('pal-' + p));
+    if (name !== 'green') root.classList.add('pal-' + name);
+    try { localStorage.setItem('palette', name); } catch (e) {}
+    const label = document.querySelector('.palette-picker-name');
+    if (label) label.textContent = name;
+  }
+
+  function initPicker() {
+    if (document.querySelector('.palette-picker')) return;
+    const btn = document.createElement('button');
+    btn.className = 'palette-picker';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Cycle accent color palette (preview)');
+    btn.innerHTML = '<span class="palette-picker-dot"></span><span class="palette-picker-name">' + currentPalette() + '</span>';
+    btn.addEventListener('click', function () {
+      const idx = PALETTES.indexOf(currentPalette());
+      applyPalette(PALETTES[(idx + 1) % PALETTES.length]);
+    });
+    document.body.appendChild(btn);
+  }
+
+  applyPalette(currentPalette());
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPicker);
+  } else {
+    initPicker();
+  }
+})();
