@@ -116,8 +116,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 html[data-theme="dark"] body { background: var(--bg); }
-html[data-theme="dark"] .nav { background: rgba(10, 10, 15, 0.72); }
-html[data-theme="dark"] .footer { background: rgba(0, 0, 0, 0.3); }
+.nav { background: var(--nav-bg, rgba(10, 10, 10, 0.72)); }
+.footer { background: var(--footer-bg, transparent); }
 html[data-theme="dark"] .tech-tag { background: var(--surface); }
 html[data-theme="dark"] .btn-secondary { box-shadow: none; }
 html[data-theme="dark"] ::selection { background: rgba(0, 220, 130, 0.30); color: var(--text); }
@@ -157,7 +157,7 @@ a:hover { color: var(--text); }
   z-index: 100;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--nav-bg, rgba(10, 10, 10, 0.72));
   border-bottom: 1px solid var(--border);
 }
 .nav-inner {
@@ -1698,4 +1698,70 @@ html[data-theme="dark"] .featured-card-img--schematic { color: var(--text); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-sketch { display: none; }
+}
+
+/* ============================================================
+   Per-theme nav backgrounds so the sticky header adapts.
+   Also: PLASMA theme (Classic + Neon hybrid, lighter neon vibe).
+   And: schematic sketch overrides (thinner, more technical).
+   ============================================================ */
+
+:root                     { --nav-bg: rgba(10, 10, 10, 0.72); }
+:root.theme-paper         { --nav-bg: rgba(246, 243, 236, 0.85); }
+:root.theme-brutal        { --nav-bg: rgba(255, 255, 255, 0.95); border-bottom: 2px solid #000; }
+:root.theme-terminal      { --nav-bg: rgba(12, 12, 20, 0.85); }
+:root.theme-neon          { --nav-bg: rgba(15, 10, 26, 0.78); }
+:root.theme-aurora        { --nav-bg: rgba(26, 13, 46, 0.78); }
+:root.theme-midnight      { --nav-bg: rgba(10, 14, 42, 0.78); }
+:root.theme-ocean         { --nav-bg: rgba(6, 21, 32, 0.78); }
+:root.theme-classic       { --nav-bg: rgba(255, 255, 255, 0.78); }
+
+/* 10. PLASMA - lighter neon. Pale lavender bg, hot pink + cyan accents, rounded cards, soft glows */
+:root.theme-plasma {
+  --bg: #faf5ff; --bg-elev: #ffffff; --bg-elev-2: #f0e8fa;
+  --surface: rgba(80, 40, 120, 0.04); --surface-hover: rgba(80, 40, 120, 0.08);
+  --border: #e0d5ea; --border-strong: #b89fd0;
+  --text: #2a1a3a; --text-muted: #5a4a70; --text-dim: #8a7a98;
+  --accent: #e02878; --accent-2: #2a9ac8; --accent-3: #e02878;
+  --gradient-primary: linear-gradient(135deg, #e02878 0%, #e02878 100%);
+  --gradient-text: linear-gradient(135deg, #e02878 0%, #2a9ac8 100%);
+  --radius-sm: 6px; --radius: 12px; --radius-lg: 18px; --radius-xl: 24px;
+  --shadow-sm: 0 2px 8px rgba(224, 40, 120, 0.08);
+  --shadow: 0 8px 24px rgba(224, 40, 120, 0.12);
+  --shadow-lg: 0 20px 48px rgba(224, 40, 120, 0.18);
+  --nav-bg: rgba(250, 245, 255, 0.82);
+}
+:root.theme-plasma body {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(224, 40, 120, 0.08), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(42, 154, 200, 0.08), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+:root.theme-plasma .hero h1 .grad { background: linear-gradient(135deg, #e02878 0%, #2a9ac8 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+:root.theme-plasma .metric-chip { color: #2a9ac8; border-color: rgba(42, 154, 200, 0.4); background: rgba(42, 154, 200, 0.08); }
+:root.theme-plasma .btn-primary, :root.theme-plasma .hero .btn-primary { box-shadow: 0 4px 16px rgba(224, 40, 120, 0.25); }
+:root.theme-plasma .project-card:hover { border-color: #e02878; box-shadow: 0 8px 24px rgba(224, 40, 120, 0.2); }
+:root.theme-plasma ::selection { background: rgba(224, 40, 120, 0.25); color: var(--text); }
+
+/* ---------- Hero sketch REDESIGN: schematic circuit traces, edge-to-edge, thin ---------- */
+.hero-sketch path { stroke-width: 0.9 !important; }
+.hero-sketch path:nth-child(1) { animation-duration: 16s !important; animation-delay: 0s !important; }
+.hero-sketch path:nth-child(2) { animation-duration: 18s !important; animation-delay: -3s !important; }
+.hero-sketch path:nth-child(3) { animation-duration: 20s !important; animation-delay: -7s !important; }
+.hero-sketch path:nth-child(4) { animation-duration: 15s !important; animation-delay: -11s !important; opacity: 0.5; }
+.hero-sketch path:nth-child(5) { animation-duration: 17s !important; animation-delay: -5s !important; opacity: 0.5; }
+.hero-sketch path:nth-child(6) { animation-duration: 19s !important; animation-delay: -9s !important; opacity: 0.45; }
+.hero-sketch path:nth-child(7) { animation-duration: 14s !important; animation-delay: -1s !important; opacity: 0.4; }
+.hero-sketch path:nth-child(8) { animation-duration: 21s !important; animation-delay: -13s !important; opacity: 0.35; }
+.hero-sketch circle {
+  fill: var(--accent);
+  opacity: 0;
+  animation: hero-sketch-pulse 6s ease-in-out infinite;
+}
+.hero-sketch circle:nth-child(odd)  { animation-delay: -2s; }
+.hero-sketch circle:nth-child(even) { animation-delay: -4s; }
+@keyframes hero-sketch-pulse {
+  0%, 100% { opacity: 0; r: 2; }
+  50%      { opacity: 0.8; r: 3.2; }
 }
