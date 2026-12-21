@@ -46,7 +46,7 @@
 // 5 distinct design directions so the site owner can pick one. Winning
 // theme becomes the :root default; this picker gets removed in a follow-up.
 (function () {
-  const THEMES = ['dark', 'paper', 'brutal', 'terminal', 'neon'];
+  const THEMES = ['dark', 'paper', 'brutal', 'terminal', 'neon', 'aurora', 'midnight', 'ocean', 'classic'];
   const root = document.documentElement;
 
   function currentTheme() {

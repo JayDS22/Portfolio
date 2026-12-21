@@ -3,7 +3,7 @@
    Single design system for all pages.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
   /* Dark luxury. Near-black surfaces, warm off-white ink, one bright accent. */
@@ -1588,4 +1588,114 @@ html[data-theme="dark"] .featured-card-img--schematic { color: var(--text); }
   border-radius: 50%;
   background: var(--accent);
   flex-shrink: 0;
+}
+
+/* ============================================================
+   Extra themes (6-8) + hero sketch animation
+   ============================================================ */
+
+/* 6. AURORA - softer NEON. Lighter purple bg, same magenta+cyan spirit but less ink-black */
+:root.theme-aurora {
+  --bg: #1a0d2e; --bg-elev: #28184a; --bg-elev-2: #3a2060;
+  --border: #4a2878; --border-strong: #6a3ca8;
+  --text: #f5e8ff; --text-muted: #c8a8e0; --text-dim: #a088c0;
+  --accent: #ff4da6; --accent-2: #4dd8f0; --accent-3: #ff4da6;
+  --gradient-primary: linear-gradient(135deg, #ff4da6 0%, #ff4da6 100%);
+  --gradient-text: linear-gradient(135deg, #ff4da6 0%, #4dd8f0 100%);
+  --radius-sm: 4px; --radius: 6px; --radius-lg: 10px; --radius-xl: 14px;
+  --shadow-sm: 0 0 12px rgba(255, 77, 166, 0.2); --shadow: 0 0 24px rgba(255, 77, 166, 0.25); --shadow-lg: 0 0 48px rgba(255, 77, 166, 0.3);
+}
+:root.theme-aurora .hero h1 .grad { background: linear-gradient(135deg, #ff4da6 0%, #4dd8f0 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+:root.theme-aurora .metric-chip { color: #4dd8f0; border-color: rgba(77, 216, 240, 0.5); background: rgba(77, 216, 240, 0.08); }
+:root.theme-aurora .btn-primary, :root.theme-aurora .hero .btn-primary { box-shadow: 0 0 20px rgba(255, 77, 166, 0.4); }
+:root.theme-aurora .project-card:hover { border-color: #ff4da6; box-shadow: 0 0 24px rgba(255, 77, 166, 0.3); }
+:root.theme-aurora ::selection { background: #ff4da6; color: #fff; }
+
+/* 7. MIDNIGHT - deep indigo bg, warm gold accent, academic/luxurious */
+:root.theme-midnight {
+  --bg: #0a0e2a; --bg-elev: #141a3a; --bg-elev-2: #1e244a;
+  --border: #2a3055; --border-strong: #3c4370;
+  --text: #f5efd8; --text-muted: #c8bfa0; --text-dim: #8a8070;
+  --accent: #f5c842; --accent-2: #f5efd8; --accent-3: #e85d4b;
+  --gradient-primary: linear-gradient(135deg, #f5c842 0%, #f5c842 100%);
+  --gradient-text: linear-gradient(135deg, #f5c842 0%, #f5c842 100%);
+  --radius-sm: 3px; --radius: 6px; --radius-lg: 10px; --radius-xl: 14px;
+  --shadow-sm: 0 0 0 1px var(--border); --shadow: 0 2px 12px rgba(0, 0, 0, 0.3); --shadow-lg: 0 8px 24px rgba(10, 14, 42, 0.5);
+}
+:root.theme-midnight ::selection { background: rgba(245, 200, 66, 0.3); color: var(--text); }
+
+/* 8. OCEAN - deep teal bg, soft cyan text, electric blue accent */
+:root.theme-ocean {
+  --bg: #061520; --bg-elev: #0a2030; --bg-elev-2: #102c40;
+  --border: #1e4055; --border-strong: #2e5a78;
+  --text: #d8ecf5; --text-muted: #9bbacc; --text-dim: #6a8595;
+  --accent: #3bc9ff; --accent-2: #70e0c0; --accent-3: #ff7a5c;
+  --gradient-primary: linear-gradient(135deg, #3bc9ff 0%, #3bc9ff 100%);
+  --gradient-text: linear-gradient(135deg, #3bc9ff 0%, #70e0c0 100%);
+  --radius-sm: 2px; --radius: 4px; --radius-lg: 8px; --radius-xl: 12px;
+  --shadow-sm: 0 0 0 1px var(--border); --shadow: 0 0 20px rgba(59, 201, 255, 0.15); --shadow-lg: 0 0 32px rgba(59, 201, 255, 0.2);
+}
+:root.theme-ocean .hero h1 .grad { background: linear-gradient(135deg, #3bc9ff 0%, #70e0c0 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+:root.theme-ocean ::selection { background: rgba(59, 201, 255, 0.3); color: var(--text); }
+
+/* 9. CLASSIC - restore the original pre-2026-overhaul blue-gradient look */
+:root.theme-classic {
+  --bg: #f7f8fb; --bg-elev: #ffffff; --bg-elev-2: #ecf0f6;
+  --surface: rgba(12, 20, 36, 0.04); --surface-hover: rgba(12, 20, 36, 0.08);
+  --border: rgba(12, 20, 36, 0.10); --border-strong: rgba(12, 20, 36, 0.18);
+  --text: #0c1424; --text-muted: #475467; --text-dim: #5a6375;
+  --accent: #1d4ed8; --accent-2: #b88746; --accent-3: #7a3e1f;
+  --gradient-primary: linear-gradient(135deg, #1d4ed8 0%, #3b6ad5 100%);
+  --gradient-warm: linear-gradient(135deg, #b88746 0%, #d4a574 100%);
+  --gradient-text: linear-gradient(135deg, #0c1424 0%, #1d4ed8 100%);
+  --radius-sm: 8px; --radius: 14px; --radius-lg: 20px; --radius-xl: 28px;
+  --shadow-sm: 0 2px 10px rgba(12, 20, 36, 0.06);
+  --shadow: 0 12px 32px rgba(12, 20, 36, 0.10);
+  --shadow-lg: 0 32px 80px rgba(12, 20, 36, 0.16);
+  --glow: 0 0 80px rgba(29, 78, 216, 0.14);
+}
+:root.theme-classic body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.65; letter-spacing: 0;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(29, 78, 216, 0.06), transparent 55%),
+    radial-gradient(circle at 88% 4%, rgba(184, 135, 70, 0.05), transparent 50%),
+    linear-gradient(180deg, #f7f8fb 0%, #ecf0f6 100%);
+  background-attachment: fixed;
+}
+:root.theme-classic .hero h1, :root.theme-classic .section-title, :root.theme-classic h1, :root.theme-classic h2 { font-family: 'Space Grotesk', sans-serif; }
+:root.theme-classic .hero h1 .grad { background: var(--gradient-text); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; font-style: normal; }
+:root.theme-classic ::selection { background: rgba(29, 78, 216, 0.20); color: var(--text); }
+
+/* ---------- Hero sketch (freehand live line animation behind hero) ---------- */
+.hero-sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+.hero-sketch path {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 4000;
+  stroke-dashoffset: 4000;
+  animation: hero-sketch-draw 14s ease-in-out infinite;
+}
+.hero-sketch path:nth-child(2) { animation-delay: -4s; opacity: 0.6; }
+.hero-sketch path:nth-child(3) { animation-delay: -8s; opacity: 0.4; }
+.hero-inner { position: relative; z-index: 1; }
+@keyframes hero-sketch-draw {
+  0%   { stroke-dashoffset: 4000; }
+  35%  { stroke-dashoffset: 0; }
+  65%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -4000; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sketch { display: none; }
 }
