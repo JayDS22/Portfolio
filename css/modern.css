@@ -6,37 +6,39 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Dark luxury. Near-black surfaces, warm off-white ink, one bright accent. */
-  --bg: #0a0a0a;
-  --bg-elev: #141414;
-  --bg-elev-2: #1c1c1c;
+  /* MIDNIGHT baseline (dark). Deep indigo surfaces, warm off-white ink, gold accent.
+     PLASMA light variant lives in html[data-theme="light"]. */
+  --bg: #0a0e2a;
+  --bg-elev: #141a3a;
+  --bg-elev-2: #1e244a;
   --surface: rgba(255, 255, 255, 0.03);
   --surface-hover: rgba(255, 255, 255, 0.06);
-  --border: #262626;
-  --border-strong: #3a3a3a;
+  --border: #2a3055;
+  --border-strong: #3c4370;
 
-  --text: #f2f2f2;
-  --text-muted: #a1a1a1;
-  --text-dim: #6e6e6e;
+  --text: #f5efd8;
+  --text-muted: #c8bfa0;
+  --text-dim: #8a8070;
 
-  --accent: #00dc82;
-  --accent-2: #f2f2f2;
-  --accent-3: #ef4444;
+  --accent: #f5c842;
+  --accent-2: #f5efd8;
+  --accent-3: #e85d4b;
 
-  /* Gradients collapsed to solid accents so existing rules keep working unchanged. */
-  --gradient-primary: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
-  --gradient-warm: linear-gradient(135deg, #f2f2f2 0%, #f2f2f2 100%);
-  --gradient-text: linear-gradient(135deg, #00dc82 0%, #00dc82 100%);
+  --gradient-primary: linear-gradient(135deg, #f5c842 0%, #f5c842 100%);
+  --gradient-warm: linear-gradient(135deg, #f5efd8 0%, #f5efd8 100%);
+  --gradient-text: linear-gradient(135deg, #f5c842 0%, #f5c842 100%);
 
-  --radius-sm: 2px;
-  --radius: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 8px;
+  --radius-sm: 3px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
 
   --shadow-sm: 0 0 0 1px var(--border);
-  --shadow: 0 0 0 1px var(--border-strong);
-  --shadow-lg: 0 2px 0 var(--border-strong);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(10, 14, 42, 0.5);
   --glow: none;
+
+  --nav-bg: rgba(10, 14, 42, 0.78);
 
   --maxw: 1400px;
   --maxw-narrow: 880px;
@@ -70,27 +72,43 @@ html[data-theme="dark"] {
   /* Identical to :root (dark luxury is the default). Kept so saved-dark users do not regress. */
 }
 html[data-theme="light"] {
-  /* Opt-in warm paper fallback for users who toggle to light. */
-  --bg: #f6f3ec;
-  --bg-elev: #fcfaf5;
-  --bg-elev-2: #efe9dc;
-  --surface: rgba(20, 26, 31, 0.04);
-  --surface-hover: rgba(20, 26, 31, 0.08);
-  --border: #e5dfd0;
-  --border-strong: #c8bfab;
+  /* PLASMA light. Cream bg, deep indigo primary, warm amber secondary.
+     Mirrors MIDNIGHT (dark) so the two themes feel like one visual family. */
+  --bg: #faf7f0;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #f0ead8;
+  --surface: rgba(26, 26, 46, 0.04);
+  --surface-hover: rgba(26, 26, 46, 0.08);
+  --border: #d8d0bd;
+  --border-strong: #a89f85;
 
-  --text: #141a1f;
-  --text-muted: #5a6670;
-  --text-dim: #8a8577;
+  --text: #1a1a2e;
+  --text-muted: #4a4a60;
+  --text-dim: #7a7080;
 
-  --accent: #0b6e6e;
-  --accent-2: #b8731f;
-  --accent-3: #a2411c;
+  --accent: #4338ca;
+  --accent-2: #d97706;
+  --accent-3: #c2410c;
 
-  --gradient-primary: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
-  --gradient-warm: linear-gradient(135deg, #b8731f 0%, #b8731f 100%);
-  --gradient-text: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
+  --gradient-primary: linear-gradient(135deg, #4338ca 0%, #4338ca 100%);
+  --gradient-warm: linear-gradient(135deg, #d97706 0%, #d97706 100%);
+  --gradient-text: linear-gradient(135deg, #4338ca 0%, #4338ca 100%);
+
+  --nav-bg: rgba(250, 247, 240, 0.85);
+
+  --shadow-sm: 0 0 0 1px var(--border);
+  --shadow: 0 2px 12px rgba(26, 26, 46, 0.08);
+  --shadow-lg: 0 8px 24px rgba(26, 26, 46, 0.12);
 }
+html[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(67, 56, 202, 0.06), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(217, 119, 6, 0.05), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+html[data-theme="light"] .metric-chip { color: var(--accent-2); border-color: rgba(217, 119, 6, 0.3); background: rgba(217, 119, 6, 0.08); }
+html[data-theme="light"] ::selection { background: rgba(67, 56, 202, 0.2); color: var(--text); }
 
 * {
   box-sizing: border-box;
@@ -116,11 +134,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 html[data-theme="dark"] body { background: var(--bg); }
-.nav { background: var(--nav-bg, rgba(10, 10, 10, 0.72)); }
 .footer { background: var(--footer-bg, transparent); }
 html[data-theme="dark"] .tech-tag { background: var(--surface); }
 html[data-theme="dark"] .btn-secondary { box-shadow: none; }
-html[data-theme="dark"] ::selection { background: rgba(0, 220, 130, 0.30); color: var(--text); }
 
 img { max-width: 100%; display: block; }
 
@@ -132,7 +148,7 @@ a {
 a:hover { color: var(--text); }
 
 ::selection {
-  background: rgba(0, 220, 130, 0.25);
+  background: rgba(245, 200, 66, 0.28);
   color: var(--text);
 }
 
@@ -157,7 +173,7 @@ a:hover { color: var(--text); }
   z-index: 100;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  background: var(--nav-bg, rgba(10, 10, 10, 0.72));
+  background: var(--nav-bg);
   border-bottom: 1px solid var(--border);
 }
 .nav-inner {
@@ -181,16 +197,18 @@ a:hover { color: var(--text); }
 }
 .nav-brand:hover { color: var(--text); }
 .nav-brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   background: var(--gradient-primary);
   display: grid;
   place-items: center;
-  color: #fff;
-  font-weight: 800;
-  font-size: var(--text-sm);
-  box-shadow: var(--glow);
+  color: var(--bg);
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1;
 }
 
 .nav-links {
@@ -1484,188 +1502,6 @@ html[data-theme="dark"] .featured-card-img--schematic { color: var(--text); }
   }
 }
 
-/* ============================================================
-   Theme picker (temporary preview) - 5 complete UI directions.
-   Each theme overrides bg + text + border + radius + shadow + accent.
-   Default (no class) = DARK (Vercel-adjacent luxury).
-   ============================================================ */
-
-/* 2. PAPER - warm editorial, cream bg, oxidized teal, Fraunces serif heavy */
-:root.theme-paper {
-  --bg: #f6f3ec; --bg-elev: #fcfaf5; --bg-elev-2: #efe9dc;
-  --border: #e5dfd0; --border-strong: #c8bfab;
-  --text: #141a1f; --text-muted: #5a6670; --text-dim: #8a8577;
-  --accent: #0b6e6e; --accent-2: #b8731f; --accent-3: #a2411c;
-  --gradient-primary: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
-  --gradient-text: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
-  --radius-sm: 2px; --radius: 4px; --radius-lg: 6px; --radius-xl: 8px;
-  --shadow-sm: 0 0 0 1px var(--border); --shadow: 0 0 0 1px var(--border-strong); --shadow-lg: 0 2px 0 var(--border-strong);
-}
-:root.theme-paper ::selection { background: rgba(11, 110, 110, 0.22); color: var(--text); }
-:root.theme-paper .project-card::after { background: linear-gradient(135deg, transparent 60%, rgba(11, 110, 110, 0.24)); }
-
-/* 3. BRUTAL - pure white bg, thick black borders, blood-red accent, zero radius, Fraunces body */
-:root.theme-brutal {
-  --bg: #ffffff; --bg-elev: #ffffff; --bg-elev-2: #f2f2f2;
-  --border: #000000; --border-strong: #000000;
-  --text: #000000; --text-muted: #333333; --text-dim: #666666;
-  --accent: #ff2d2d; --accent-2: #000000; --accent-3: #ff2d2d;
-  --gradient-primary: linear-gradient(135deg, #ff2d2d 0%, #ff2d2d 100%);
-  --gradient-text: linear-gradient(135deg, #ff2d2d 0%, #ff2d2d 100%);
-  --radius-sm: 0; --radius: 0; --radius-lg: 0; --radius-xl: 0;
-  --shadow-sm: 0 0 0 2px #000000; --shadow: 4px 4px 0 #000000; --shadow-lg: 8px 8px 0 #000000;
-}
-:root.theme-brutal body { font-family: 'Fraunces', Georgia, serif; font-variation-settings: "opsz" 144, "SOFT" 0; }
-:root.theme-brutal .hero h1 { font-size: clamp(4rem, 9vw, 7rem); font-weight: 700; letter-spacing: -0.04em; }
-:root.theme-brutal .project-card, :root.theme-brutal .feature-banner, :root.theme-brutal .contact-card,
-:root.theme-brutal .about-block, :root.theme-brutal .pub-card { border-width: 2px; }
-:root.theme-brutal .metric-chip, :root.theme-brutal .tech-tag { border-width: 2px; font-weight: 600; }
-:root.theme-brutal .nav { background: rgba(255,255,255,0.95) !important; border-bottom: 2px solid #000; }
-:root.theme-brutal ::selection { background: #ff2d2d; color: #fff; }
-
-/* 4. TERMINAL - phosphor green on near-black-blue, IBM Plex Mono body, sharp corners, ASCII vibe */
-:root.theme-terminal {
-  --bg: #0c0c14; --bg-elev: #14141f; --bg-elev-2: #1c1c2a;
-  --border: #2a2a3e; --border-strong: #3a3a52;
-  --text: #c8ffc8; --text-muted: #8bc78b; --text-dim: #5e9b5e;
-  --accent: #00ff41; --accent-2: #00ff41; --accent-3: #ff5555;
-  --gradient-primary: linear-gradient(135deg, #00ff41 0%, #00ff41 100%);
-  --gradient-text: linear-gradient(135deg, #00ff41 0%, #00ff41 100%);
-  --radius-sm: 0; --radius: 0; --radius-lg: 0; --radius-xl: 0;
-  --shadow-sm: 0 0 0 1px var(--border); --shadow: 0 0 0 1px var(--border-strong); --shadow-lg: 0 0 20px rgba(0, 255, 65, 0.15);
-}
-:root.theme-terminal body { font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 0; }
-:root.theme-terminal .hero h1, :root.theme-terminal .section-title, :root.theme-terminal h1, :root.theme-terminal h2, :root.theme-terminal h3 { font-family: 'IBM Plex Mono', monospace; letter-spacing: -0.01em; }
-:root.theme-terminal .hero h1 .grad { color: var(--accent); font-style: normal; text-shadow: 0 0 20px rgba(0, 255, 65, 0.5); }
-:root.theme-terminal .metric-chip, :root.theme-terminal .eyebrow { text-shadow: 0 0 8px rgba(0, 255, 65, 0.35); }
-:root.theme-terminal .btn-primary, :root.theme-terminal .hero .btn-primary { text-shadow: 0 0 8px rgba(0, 255, 65, 0.6); }
-:root.theme-terminal ::selection { background: #00ff41; color: #0c0c14; }
-:root.theme-terminal .project-card:hover { box-shadow: 0 0 24px rgba(0, 255, 65, 0.2); }
-
-/* 5. NEON - purple-black bg, hot magenta accent, cyan secondary, glowing borders, synthwave */
-:root.theme-neon {
-  --bg: #0f0a1a; --bg-elev: #1a0f2a; --bg-elev-2: #241538;
-  --border: #3a2050; --border-strong: #5a3878;
-  --text: #f0e6ff; --text-muted: #b8a0d8; --text-dim: #8070a0;
-  --accent: #ff0080; --accent-2: #00f0ff; --accent-3: #ff0080;
-  --gradient-primary: linear-gradient(135deg, #ff0080 0%, #ff0080 100%);
-  --gradient-text: linear-gradient(135deg, #ff0080 0%, #00f0ff 100%);
-  --radius-sm: 2px; --radius: 4px; --radius-lg: 8px; --radius-xl: 12px;
-  --shadow-sm: 0 0 12px rgba(255, 0, 128, 0.25); --shadow: 0 0 24px rgba(255, 0, 128, 0.3); --shadow-lg: 0 0 48px rgba(255, 0, 128, 0.4);
-}
-:root.theme-neon .hero h1 .grad { background: linear-gradient(135deg, #ff0080 0%, #00f0ff 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; text-shadow: 0 0 40px rgba(255, 0, 128, 0.4); }
-:root.theme-neon .metric-chip { color: #00f0ff; border-color: rgba(0, 240, 255, 0.5); background: rgba(0, 240, 255, 0.08); text-shadow: 0 0 8px rgba(0, 240, 255, 0.6); }
-:root.theme-neon .btn-primary, :root.theme-neon .hero .btn-primary { box-shadow: 0 0 20px rgba(255, 0, 128, 0.5); }
-:root.theme-neon .project-card:hover { box-shadow: 0 0 32px rgba(255, 0, 128, 0.35); border-color: #ff0080; }
-:root.theme-neon ::selection { background: #ff0080; color: #fff; }
-:root.theme-neon .eyebrow { border-color: #ff0080; color: #00f0ff; text-shadow: 0 0 8px rgba(0, 240, 255, 0.6); }
-
-.palette-picker {
-  position: fixed;
-  bottom: 16px;
-  right: 16px;
-  z-index: 100;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 11px;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  color: var(--text-muted);
-  font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  user-select: none;
-  transition: border-color var(--t), color var(--t);
-}
-.palette-picker:hover { border-color: var(--accent); color: var(--text); }
-.palette-picker-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-
-/* ============================================================
-   Extra themes (6-8) + hero sketch animation
-   ============================================================ */
-
-/* 6. AURORA - softer NEON. Lighter purple bg, same magenta+cyan spirit but less ink-black */
-:root.theme-aurora {
-  --bg: #1a0d2e; --bg-elev: #28184a; --bg-elev-2: #3a2060;
-  --border: #4a2878; --border-strong: #6a3ca8;
-  --text: #f5e8ff; --text-muted: #c8a8e0; --text-dim: #a088c0;
-  --accent: #ff4da6; --accent-2: #4dd8f0; --accent-3: #ff4da6;
-  --gradient-primary: linear-gradient(135deg, #ff4da6 0%, #ff4da6 100%);
-  --gradient-text: linear-gradient(135deg, #ff4da6 0%, #4dd8f0 100%);
-  --radius-sm: 4px; --radius: 6px; --radius-lg: 10px; --radius-xl: 14px;
-  --shadow-sm: 0 0 12px rgba(255, 77, 166, 0.2); --shadow: 0 0 24px rgba(255, 77, 166, 0.25); --shadow-lg: 0 0 48px rgba(255, 77, 166, 0.3);
-}
-:root.theme-aurora .hero h1 .grad { background: linear-gradient(135deg, #ff4da6 0%, #4dd8f0 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-:root.theme-aurora .metric-chip { color: #4dd8f0; border-color: rgba(77, 216, 240, 0.5); background: rgba(77, 216, 240, 0.08); }
-:root.theme-aurora .btn-primary, :root.theme-aurora .hero .btn-primary { box-shadow: 0 0 20px rgba(255, 77, 166, 0.4); }
-:root.theme-aurora .project-card:hover { border-color: #ff4da6; box-shadow: 0 0 24px rgba(255, 77, 166, 0.3); }
-:root.theme-aurora ::selection { background: #ff4da6; color: #fff; }
-
-/* 7. MIDNIGHT - deep indigo bg, warm gold accent, academic/luxurious */
-:root.theme-midnight {
-  --bg: #0a0e2a; --bg-elev: #141a3a; --bg-elev-2: #1e244a;
-  --border: #2a3055; --border-strong: #3c4370;
-  --text: #f5efd8; --text-muted: #c8bfa0; --text-dim: #8a8070;
-  --accent: #f5c842; --accent-2: #f5efd8; --accent-3: #e85d4b;
-  --gradient-primary: linear-gradient(135deg, #f5c842 0%, #f5c842 100%);
-  --gradient-text: linear-gradient(135deg, #f5c842 0%, #f5c842 100%);
-  --radius-sm: 3px; --radius: 6px; --radius-lg: 10px; --radius-xl: 14px;
-  --shadow-sm: 0 0 0 1px var(--border); --shadow: 0 2px 12px rgba(0, 0, 0, 0.3); --shadow-lg: 0 8px 24px rgba(10, 14, 42, 0.5);
-}
-:root.theme-midnight ::selection { background: rgba(245, 200, 66, 0.3); color: var(--text); }
-
-/* 8. OCEAN - deep teal bg, soft cyan text, electric blue accent */
-:root.theme-ocean {
-  --bg: #061520; --bg-elev: #0a2030; --bg-elev-2: #102c40;
-  --border: #1e4055; --border-strong: #2e5a78;
-  --text: #d8ecf5; --text-muted: #9bbacc; --text-dim: #6a8595;
-  --accent: #3bc9ff; --accent-2: #70e0c0; --accent-3: #ff7a5c;
-  --gradient-primary: linear-gradient(135deg, #3bc9ff 0%, #3bc9ff 100%);
-  --gradient-text: linear-gradient(135deg, #3bc9ff 0%, #70e0c0 100%);
-  --radius-sm: 2px; --radius: 4px; --radius-lg: 8px; --radius-xl: 12px;
-  --shadow-sm: 0 0 0 1px var(--border); --shadow: 0 0 20px rgba(59, 201, 255, 0.15); --shadow-lg: 0 0 32px rgba(59, 201, 255, 0.2);
-}
-:root.theme-ocean .hero h1 .grad { background: linear-gradient(135deg, #3bc9ff 0%, #70e0c0 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-:root.theme-ocean ::selection { background: rgba(59, 201, 255, 0.3); color: var(--text); }
-
-/* 9. CLASSIC - restore the original pre-2026-overhaul blue-gradient look */
-:root.theme-classic {
-  --bg: #f7f8fb; --bg-elev: #ffffff; --bg-elev-2: #ecf0f6;
-  --surface: rgba(12, 20, 36, 0.04); --surface-hover: rgba(12, 20, 36, 0.08);
-  --border: rgba(12, 20, 36, 0.10); --border-strong: rgba(12, 20, 36, 0.18);
-  --text: #0c1424; --text-muted: #475467; --text-dim: #5a6375;
-  --accent: #1d4ed8; --accent-2: #b88746; --accent-3: #7a3e1f;
-  --gradient-primary: linear-gradient(135deg, #1d4ed8 0%, #3b6ad5 100%);
-  --gradient-warm: linear-gradient(135deg, #b88746 0%, #d4a574 100%);
-  --gradient-text: linear-gradient(135deg, #0c1424 0%, #1d4ed8 100%);
-  --radius-sm: 8px; --radius: 14px; --radius-lg: 20px; --radius-xl: 28px;
-  --shadow-sm: 0 2px 10px rgba(12, 20, 36, 0.06);
-  --shadow: 0 12px 32px rgba(12, 20, 36, 0.10);
-  --shadow-lg: 0 32px 80px rgba(12, 20, 36, 0.16);
-  --glow: 0 0 80px rgba(29, 78, 216, 0.14);
-}
-:root.theme-classic body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 16px; line-height: 1.65; letter-spacing: 0;
-  background-image:
-    radial-gradient(circle at 12% 8%, rgba(29, 78, 216, 0.06), transparent 55%),
-    radial-gradient(circle at 88% 4%, rgba(184, 135, 70, 0.05), transparent 50%),
-    linear-gradient(180deg, #f7f8fb 0%, #ecf0f6 100%);
-  background-attachment: fixed;
-}
-:root.theme-classic .hero h1, :root.theme-classic .section-title, :root.theme-classic h1, :root.theme-classic h2 { font-family: 'Space Grotesk', sans-serif; }
-:root.theme-classic .hero h1 .grad { background: var(--gradient-text); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; font-style: normal; }
-:root.theme-classic ::selection { background: rgba(29, 78, 216, 0.20); color: var(--text); }
 
 /* ---------- Hero sketch (freehand live line animation behind hero) ---------- */
 .hero-sketch {
@@ -1679,81 +1515,22 @@ html[data-theme="dark"] .featured-card-img--schematic { color: var(--text); }
 }
 .hero-sketch path {
   stroke: var(--accent);
-  stroke-width: 1.6;
+  stroke-width: 0.9;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 4000;
   stroke-dashoffset: 4000;
-  animation: hero-sketch-draw 14s ease-in-out infinite;
+  animation: hero-sketch-draw 16s ease-in-out infinite;
 }
-.hero-sketch path:nth-child(2) { animation-delay: -4s; opacity: 0.6; }
-.hero-sketch path:nth-child(3) { animation-delay: -8s; opacity: 0.4; }
-.hero-inner { position: relative; z-index: 1; }
-@keyframes hero-sketch-draw {
-  0%   { stroke-dashoffset: 4000; }
-  35%  { stroke-dashoffset: 0; }
-  65%  { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -4000; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-sketch { display: none; }
-}
-
-/* ============================================================
-   Per-theme nav backgrounds so the sticky header adapts.
-   Also: PLASMA theme (Classic + Neon hybrid, lighter neon vibe).
-   And: schematic sketch overrides (thinner, more technical).
-   ============================================================ */
-
-:root                     { --nav-bg: rgba(10, 10, 10, 0.72); }
-:root.theme-paper         { --nav-bg: rgba(246, 243, 236, 0.85); }
-:root.theme-brutal        { --nav-bg: rgba(255, 255, 255, 0.95); border-bottom: 2px solid #000; }
-:root.theme-terminal      { --nav-bg: rgba(12, 12, 20, 0.85); }
-:root.theme-neon          { --nav-bg: rgba(15, 10, 26, 0.78); }
-:root.theme-aurora        { --nav-bg: rgba(26, 13, 46, 0.78); }
-:root.theme-midnight      { --nav-bg: rgba(10, 14, 42, 0.78); }
-:root.theme-ocean         { --nav-bg: rgba(6, 21, 32, 0.78); }
-:root.theme-classic       { --nav-bg: rgba(255, 255, 255, 0.78); }
-
-/* 10. PLASMA - lighter neon. Pale lavender bg, hot pink + cyan accents, rounded cards, soft glows */
-:root.theme-plasma {
-  --bg: #faf5ff; --bg-elev: #ffffff; --bg-elev-2: #f0e8fa;
-  --surface: rgba(80, 40, 120, 0.04); --surface-hover: rgba(80, 40, 120, 0.08);
-  --border: #e0d5ea; --border-strong: #b89fd0;
-  --text: #2a1a3a; --text-muted: #5a4a70; --text-dim: #8a7a98;
-  --accent: #e02878; --accent-2: #2a9ac8; --accent-3: #e02878;
-  --gradient-primary: linear-gradient(135deg, #e02878 0%, #e02878 100%);
-  --gradient-text: linear-gradient(135deg, #e02878 0%, #2a9ac8 100%);
-  --radius-sm: 6px; --radius: 12px; --radius-lg: 18px; --radius-xl: 24px;
-  --shadow-sm: 0 2px 8px rgba(224, 40, 120, 0.08);
-  --shadow: 0 8px 24px rgba(224, 40, 120, 0.12);
-  --shadow-lg: 0 20px 48px rgba(224, 40, 120, 0.18);
-  --nav-bg: rgba(250, 245, 255, 0.82);
-}
-:root.theme-plasma body {
-  background-image:
-    radial-gradient(circle at 15% 10%, rgba(224, 40, 120, 0.08), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba(42, 154, 200, 0.08), transparent 55%),
-    var(--bg);
-  background-attachment: fixed;
-}
-:root.theme-plasma .hero h1 .grad { background: linear-gradient(135deg, #e02878 0%, #2a9ac8 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-:root.theme-plasma .metric-chip { color: #2a9ac8; border-color: rgba(42, 154, 200, 0.4); background: rgba(42, 154, 200, 0.08); }
-:root.theme-plasma .btn-primary, :root.theme-plasma .hero .btn-primary { box-shadow: 0 4px 16px rgba(224, 40, 120, 0.25); }
-:root.theme-plasma .project-card:hover { border-color: #e02878; box-shadow: 0 8px 24px rgba(224, 40, 120, 0.2); }
-:root.theme-plasma ::selection { background: rgba(224, 40, 120, 0.25); color: var(--text); }
-
-/* ---------- Hero sketch REDESIGN: schematic circuit traces, edge-to-edge, thin ---------- */
-.hero-sketch path { stroke-width: 0.9 !important; }
-.hero-sketch path:nth-child(1) { animation-duration: 16s !important; animation-delay: 0s !important; }
-.hero-sketch path:nth-child(2) { animation-duration: 18s !important; animation-delay: -3s !important; }
-.hero-sketch path:nth-child(3) { animation-duration: 20s !important; animation-delay: -7s !important; }
-.hero-sketch path:nth-child(4) { animation-duration: 15s !important; animation-delay: -11s !important; opacity: 0.5; }
-.hero-sketch path:nth-child(5) { animation-duration: 17s !important; animation-delay: -5s !important; opacity: 0.5; }
-.hero-sketch path:nth-child(6) { animation-duration: 19s !important; animation-delay: -9s !important; opacity: 0.45; }
-.hero-sketch path:nth-child(7) { animation-duration: 14s !important; animation-delay: -1s !important; opacity: 0.4; }
-.hero-sketch path:nth-child(8) { animation-duration: 21s !important; animation-delay: -13s !important; opacity: 0.35; }
+.hero-sketch path:nth-child(1) { animation-duration: 16s; animation-delay:  0s; }
+.hero-sketch path:nth-child(2) { animation-duration: 18s; animation-delay: -3s; }
+.hero-sketch path:nth-child(3) { animation-duration: 20s; animation-delay: -7s; }
+.hero-sketch path:nth-child(4) { animation-duration: 15s; animation-delay:-11s; opacity: 0.5; }
+.hero-sketch path:nth-child(5) { animation-duration: 17s; animation-delay: -5s; opacity: 0.5; }
+.hero-sketch path:nth-child(6) { animation-duration: 19s; animation-delay: -9s; opacity: 0.45; }
+.hero-sketch path:nth-child(7) { animation-duration: 14s; animation-delay: -1s; opacity: 0.4; }
+.hero-sketch path:nth-child(8) { animation-duration: 21s; animation-delay:-13s; opacity: 0.35; }
 .hero-sketch circle {
   fill: var(--accent);
   opacity: 0;
@@ -1761,7 +1538,26 @@ html[data-theme="dark"] .featured-card-img--schematic { color: var(--text); }
 }
 .hero-sketch circle:nth-child(odd)  { animation-delay: -2s; }
 .hero-sketch circle:nth-child(even) { animation-delay: -4s; }
+.hero-inner { position: relative; z-index: 1; }
+@keyframes hero-sketch-draw {
+  0%   { stroke-dashoffset: 4000; }
+  35%  { stroke-dashoffset: 0; }
+  65%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -4000; }
+}
 @keyframes hero-sketch-pulse {
   0%, 100% { opacity: 0; r: 2; }
   50%      { opacity: 0.8; r: 3.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sketch { display: none; }
+}
+
+/* ---------- Nav brand mark: lambda symbol ---------- */
+.nav-brand-mark {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1;
 }
