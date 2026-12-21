@@ -108,16 +108,16 @@
 
       <div class="hero-stats">
         <div class="hero-stat">
-          <div class="hero-stat-num">5+</div>
-          <div class="hero-stat-label">Years in AI/ML</div>
+          <div class="hero-stat-num">28</div>
+          <div class="hero-stat-label">PRs merged to Accord</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-num">120 PB</div>
-          <div class="hero-stat-label">Data engineered</div>
+          <div class="hero-stat-num">98.69%</div>
+          <div class="hero-stat-label">Test coverage, APAP MCP</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-num">2.3M+</div>
-          <div class="hero-stat-label">Patient profiles</div>
+          <div class="hero-stat-num">v0.2.1</div>
+          <div class="hero-stat-label">npm: @jayds22/apap-mcp</div>
         </div>
       </div>
     </div>
@@ -136,10 +136,10 @@
 <!-- GSoC 2026 recognition banner -->
 <section class="section" style="padding-top: 24px; padding-bottom: 8px;">
   <div class="container">
-    <a class="gsoc-banner" href="post/chapter-10/">
-      <div class="gsoc-banner-text">
-        <div class="gsoc-banner-eyebrow">
-          <span class="gsoc-banner-logo"><img src="images/gsoc-symbol.png" alt="" loading="lazy"></span>
+    <a class="feature-banner" href="post/chapter-10/">
+      <div class="feature-banner-text">
+        <div class="feature-banner-eyebrow">
+          <span class="feature-banner-logo"><img src="images/gsoc-symbol.png" alt="" loading="lazy"></span>
           Accord Project · Linux Foundation · Maintainer &amp; TSC Member
         </div>
         <h2>
@@ -148,16 +148,16 @@
         <p>
           Shipping the <strong>APAP / MCP server</strong> service-layer refactor as official maintainer. Started as a GSoC 2026 contributor (175 hours, mentored by Niall Roche and Dan Selman); upgraded to Maintainer and TSC seat in May 2026. @jayds22/apap-mcp now live on npm.
         </p>
-        <div class="gsoc-banner-chips">
+        <div class="feature-banner-chips">
           <span class="metric-chip">88 tests · 98.69% cov</span>
           <span class="metric-chip">npm: @jayds22/apap-mcp v0.2.1</span>
           <span class="metric-chip">28 merged upstream PRs</span>
         </div>
-        <span class="gsoc-banner-cta">
+        <span class="feature-banner-cta">
           Read the case study <svg width="16" height="16"><use href="#i-arrow"/></svg>
         </span>
       </div>
-      <div class="gsoc-banner-img">
+      <div class="feature-banner-img">
         <img src="images/gsoc-2026-accord-card.png" alt="GSoC 2026 - The Linux Foundation - Accord Project - APAP and MCP Server - Contributor Jay Guwalani" loading="lazy">
       </div>
     </a>
@@ -165,7 +165,7 @@
 </section>
 
 <style>
-  .gsoc-banner {
+  .feature-banner {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: stretch;
@@ -178,12 +178,12 @@
     box-shadow: var(--shadow);
     transition: transform .15s ease, border-color .15s ease, box-shadow .2s ease;
   }
-  .gsoc-banner:hover {
+  .feature-banner:hover {
     transform: translateY(-2px);
     border-color: var(--accent);
     box-shadow: var(--shadow-lg);
   }
-  .gsoc-banner-text {
+  .feature-banner-text {
     padding: 36px 38px;
     display: flex;
     flex-direction: column;
@@ -191,7 +191,7 @@
     gap: 14px;
     min-width: 0;
   }
-  .gsoc-banner-eyebrow {
+  .feature-banner-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -201,7 +201,7 @@
     text-transform: uppercase;
     color: var(--text-muted);
   }
-  .gsoc-banner-logo {
+  .feature-banner-logo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -213,22 +213,22 @@
     overflow: hidden;
     flex-shrink: 0;
   }
-  .gsoc-banner-logo img { width: 22px; height: 22px; object-fit: contain; }
-  .gsoc-banner-text h2 {
+  .feature-banner-logo img { width: 22px; height: 22px; object-fit: contain; }
+  .feature-banner-text h2 {
     margin: 0;
     font-size: clamp(22px, 2.6vw, 30px);
     line-height: 1.2;
     letter-spacing: -0.01em;
     color: var(--text);
   }
-  .gsoc-banner-text p {
+  .feature-banner-text p {
     margin: 0;
     color: var(--text-muted);
     font-size: 15px;
     line-height: 1.6;
   }
-  .gsoc-banner-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-  .gsoc-banner-cta {
+  .feature-banner-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .feature-banner-cta {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -237,7 +237,7 @@
     font-size: 14px;
     margin-top: 6px;
   }
-  .gsoc-banner-img {
+  .feature-banner-img {
     background: #ffffff;
     display: flex;
     align-items: center;
@@ -246,7 +246,7 @@
     border-left: 1px solid var(--border);
     overflow: hidden;
   }
-  .gsoc-banner-img img {
+  .feature-banner-img img {
     width: 100%;
     max-width: 100%;
     height: auto;
@@ -254,9 +254,9 @@
     object-fit: contain;
   }
   @media (max-width: 820px) {
-    .gsoc-banner { grid-template-columns: 1fr; }
-    .gsoc-banner-text { padding: 28px 24px; }
-    .gsoc-banner-img { order: -1; border-left: none; border-bottom: 1px solid var(--border); padding: 16px; }
+    .feature-banner { grid-template-columns: 1fr; }
+    .feature-banner-text { padding: 28px 24px; }
+    .feature-banner-img { order: -1; border-left: none; border-bottom: 1px solid var(--border); padding: 16px; }
   }
 </style>
 

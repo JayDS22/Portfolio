@@ -378,14 +378,26 @@ a:hover { color: var(--text); }
 }
 .btn svg { width: 16px; height: 16px; }
 .btn-primary {
-  background: var(--gradient-primary);
-  color: #fff;
-  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.28);
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  box-shadow: none;
 }
 .btn-primary:hover {
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(29, 78, 216, 0.42);
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+/* Hero keeps the one solid use of the accent; everywhere else demotes to outline. */
+.hero .btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+.hero .btn-primary:hover {
+  background: var(--accent);
+  color: var(--bg);
+  filter: brightness(1.08);
 }
 .btn-secondary {
   background: var(--bg-elev);
@@ -573,7 +585,7 @@ a:hover { color: var(--text); }
   grid-row: span 2;
 }
 .projects-grid > .project-card:first-child .project-thumb { aspect-ratio: 16 / 10; max-height: 360px; }
-.projects-grid > .project-card:first-child .project-title { font-size: var(--text-2xl); }
+.projects-grid > .project-card:first-child .project-title { font-size: var(--text-3xl); line-height: 1.1; }
 .projects-grid > .project-card:first-child .project-desc { font-size: var(--text-lg); }
 .projects-grid > .project-card:nth-child(2),
 .projects-grid > .project-card:nth-child(3) {
