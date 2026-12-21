@@ -1484,26 +1484,81 @@ html[data-theme="dark"] .featured-card-img--schematic { color: var(--text); }
   }
 }
 
-/* ---------- Palette picker (temporary preview) ---------- */
-:root.pal-amber  { --accent: #e8b339; --gradient-primary: linear-gradient(135deg, #e8b339 0%, #e8b339 100%); --gradient-text: linear-gradient(135deg, #e8b339 0%, #e8b339 100%); }
-:root.pal-cyan   { --accent: #22d3ee; --gradient-primary: linear-gradient(135deg, #22d3ee 0%, #22d3ee 100%); --gradient-text: linear-gradient(135deg, #22d3ee 0%, #22d3ee 100%); }
-:root.pal-violet { --accent: #8b5cf6; --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #8b5cf6 100%); --gradient-text: linear-gradient(135deg, #8b5cf6 0%, #8b5cf6 100%); }
-:root.pal-ultra  { --accent: #4f46e5; --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #4f46e5 100%); --gradient-text: linear-gradient(135deg, #4f46e5 0%, #4f46e5 100%); }
+/* ============================================================
+   Theme picker (temporary preview) - 5 complete UI directions.
+   Each theme overrides bg + text + border + radius + shadow + accent.
+   Default (no class) = DARK (Vercel-adjacent luxury).
+   ============================================================ */
 
-:root.pal-amber  ::selection, :root.pal-amber  html[data-theme="dark"] ::selection { background: rgba(232, 179, 57, 0.28); color: var(--text); }
-:root.pal-cyan   ::selection, :root.pal-cyan   html[data-theme="dark"] ::selection { background: rgba(34, 211, 238, 0.28); color: var(--text); }
-:root.pal-violet ::selection, :root.pal-violet html[data-theme="dark"] ::selection { background: rgba(139, 92, 246, 0.28); color: var(--text); }
-:root.pal-ultra  ::selection, :root.pal-ultra  html[data-theme="dark"] ::selection { background: rgba(79, 70, 229, 0.28); color: var(--text); }
+/* 2. PAPER - warm editorial, cream bg, oxidized teal, Fraunces serif heavy */
+:root.theme-paper {
+  --bg: #f6f3ec; --bg-elev: #fcfaf5; --bg-elev-2: #efe9dc;
+  --border: #e5dfd0; --border-strong: #c8bfab;
+  --text: #141a1f; --text-muted: #5a6670; --text-dim: #8a8577;
+  --accent: #0b6e6e; --accent-2: #b8731f; --accent-3: #a2411c;
+  --gradient-primary: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
+  --gradient-text: linear-gradient(135deg, #0b6e6e 0%, #0b6e6e 100%);
+  --radius-sm: 2px; --radius: 4px; --radius-lg: 6px; --radius-xl: 8px;
+  --shadow-sm: 0 0 0 1px var(--border); --shadow: 0 0 0 1px var(--border-strong); --shadow-lg: 0 2px 0 var(--border-strong);
+}
+:root.theme-paper ::selection { background: rgba(11, 110, 110, 0.22); color: var(--text); }
+:root.theme-paper .project-card::after { background: linear-gradient(135deg, transparent 60%, rgba(11, 110, 110, 0.24)); }
 
-:root.pal-amber  .project-card::after { background: linear-gradient(135deg, transparent 60%, rgba(232, 179, 57, 0.28)); }
-:root.pal-cyan   .project-card::after { background: linear-gradient(135deg, transparent 60%, rgba(34, 211, 238, 0.28)); }
-:root.pal-violet .project-card::after { background: linear-gradient(135deg, transparent 60%, rgba(139, 92, 246, 0.28)); }
-:root.pal-ultra  .project-card::after { background: linear-gradient(135deg, transparent 60%, rgba(79, 70, 229, 0.28)); }
+/* 3. BRUTAL - pure white bg, thick black borders, blood-red accent, zero radius, Fraunces body */
+:root.theme-brutal {
+  --bg: #ffffff; --bg-elev: #ffffff; --bg-elev-2: #f2f2f2;
+  --border: #000000; --border-strong: #000000;
+  --text: #000000; --text-muted: #333333; --text-dim: #666666;
+  --accent: #ff2d2d; --accent-2: #000000; --accent-3: #ff2d2d;
+  --gradient-primary: linear-gradient(135deg, #ff2d2d 0%, #ff2d2d 100%);
+  --gradient-text: linear-gradient(135deg, #ff2d2d 0%, #ff2d2d 100%);
+  --radius-sm: 0; --radius: 0; --radius-lg: 0; --radius-xl: 0;
+  --shadow-sm: 0 0 0 2px #000000; --shadow: 4px 4px 0 #000000; --shadow-lg: 8px 8px 0 #000000;
+}
+:root.theme-brutal body { font-family: 'Fraunces', Georgia, serif; font-variation-settings: "opsz" 144, "SOFT" 0; }
+:root.theme-brutal .hero h1 { font-size: clamp(4rem, 9vw, 7rem); font-weight: 700; letter-spacing: -0.04em; }
+:root.theme-brutal .project-card, :root.theme-brutal .feature-banner, :root.theme-brutal .contact-card,
+:root.theme-brutal .about-block, :root.theme-brutal .pub-card { border-width: 2px; }
+:root.theme-brutal .metric-chip, :root.theme-brutal .tech-tag { border-width: 2px; font-weight: 600; }
+:root.theme-brutal .nav { background: rgba(255,255,255,0.95) !important; border-bottom: 2px solid #000; }
+:root.theme-brutal ::selection { background: #ff2d2d; color: #fff; }
 
-:root.pal-amber  .filter-bar:focus-within { box-shadow: 0 0 0 3px rgba(232, 179, 57, 0.14); }
-:root.pal-cyan   .filter-bar:focus-within { box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14); }
-:root.pal-violet .filter-bar:focus-within { box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14); }
-:root.pal-ultra  .filter-bar:focus-within { box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+/* 4. TERMINAL - phosphor green on near-black-blue, IBM Plex Mono body, sharp corners, ASCII vibe */
+:root.theme-terminal {
+  --bg: #0c0c14; --bg-elev: #14141f; --bg-elev-2: #1c1c2a;
+  --border: #2a2a3e; --border-strong: #3a3a52;
+  --text: #c8ffc8; --text-muted: #8bc78b; --text-dim: #5e9b5e;
+  --accent: #00ff41; --accent-2: #00ff41; --accent-3: #ff5555;
+  --gradient-primary: linear-gradient(135deg, #00ff41 0%, #00ff41 100%);
+  --gradient-text: linear-gradient(135deg, #00ff41 0%, #00ff41 100%);
+  --radius-sm: 0; --radius: 0; --radius-lg: 0; --radius-xl: 0;
+  --shadow-sm: 0 0 0 1px var(--border); --shadow: 0 0 0 1px var(--border-strong); --shadow-lg: 0 0 20px rgba(0, 255, 65, 0.15);
+}
+:root.theme-terminal body { font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 0; }
+:root.theme-terminal .hero h1, :root.theme-terminal .section-title, :root.theme-terminal h1, :root.theme-terminal h2, :root.theme-terminal h3 { font-family: 'IBM Plex Mono', monospace; letter-spacing: -0.01em; }
+:root.theme-terminal .hero h1 .grad { color: var(--accent); font-style: normal; text-shadow: 0 0 20px rgba(0, 255, 65, 0.5); }
+:root.theme-terminal .metric-chip, :root.theme-terminal .eyebrow { text-shadow: 0 0 8px rgba(0, 255, 65, 0.35); }
+:root.theme-terminal .btn-primary, :root.theme-terminal .hero .btn-primary { text-shadow: 0 0 8px rgba(0, 255, 65, 0.6); }
+:root.theme-terminal ::selection { background: #00ff41; color: #0c0c14; }
+:root.theme-terminal .project-card:hover { box-shadow: 0 0 24px rgba(0, 255, 65, 0.2); }
+
+/* 5. NEON - purple-black bg, hot magenta accent, cyan secondary, glowing borders, synthwave */
+:root.theme-neon {
+  --bg: #0f0a1a; --bg-elev: #1a0f2a; --bg-elev-2: #241538;
+  --border: #3a2050; --border-strong: #5a3878;
+  --text: #f0e6ff; --text-muted: #b8a0d8; --text-dim: #8070a0;
+  --accent: #ff0080; --accent-2: #00f0ff; --accent-3: #ff0080;
+  --gradient-primary: linear-gradient(135deg, #ff0080 0%, #ff0080 100%);
+  --gradient-text: linear-gradient(135deg, #ff0080 0%, #00f0ff 100%);
+  --radius-sm: 2px; --radius: 4px; --radius-lg: 8px; --radius-xl: 12px;
+  --shadow-sm: 0 0 12px rgba(255, 0, 128, 0.25); --shadow: 0 0 24px rgba(255, 0, 128, 0.3); --shadow-lg: 0 0 48px rgba(255, 0, 128, 0.4);
+}
+:root.theme-neon .hero h1 .grad { background: linear-gradient(135deg, #ff0080 0%, #00f0ff 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; text-shadow: 0 0 40px rgba(255, 0, 128, 0.4); }
+:root.theme-neon .metric-chip { color: #00f0ff; border-color: rgba(0, 240, 255, 0.5); background: rgba(0, 240, 255, 0.08); text-shadow: 0 0 8px rgba(0, 240, 255, 0.6); }
+:root.theme-neon .btn-primary, :root.theme-neon .hero .btn-primary { box-shadow: 0 0 20px rgba(255, 0, 128, 0.5); }
+:root.theme-neon .project-card:hover { box-shadow: 0 0 32px rgba(255, 0, 128, 0.35); border-color: #ff0080; }
+:root.theme-neon ::selection { background: #ff0080; color: #fff; }
+:root.theme-neon .eyebrow { border-color: #ff0080; color: #00f0ff; text-shadow: 0 0 8px rgba(0, 240, 255, 0.6); }
 
 .palette-picker {
   position: fixed;

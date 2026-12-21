@@ -42,24 +42,24 @@
   }
 })();
 
-// Palette picker (temporary preview widget). Cycles accent color through
-// 5 options so the site owner can decide which to adopt. Winning palette
-// becomes the :root --accent; this picker gets removed in a follow-up commit.
+// Theme picker (temporary preview widget). Cycles the whole UI through
+// 5 distinct design directions so the site owner can pick one. Winning
+// theme becomes the :root default; this picker gets removed in a follow-up.
 (function () {
-  const PALETTES = ['green', 'amber', 'cyan', 'violet', 'ultra'];
+  const THEMES = ['dark', 'paper', 'brutal', 'terminal', 'neon'];
   const root = document.documentElement;
 
-  function currentPalette() {
+  function currentTheme() {
     try {
-      const stored = localStorage.getItem('palette');
-      return PALETTES.indexOf(stored) >= 0 ? stored : 'green';
-    } catch (e) { return 'green'; }
+      const stored = localStorage.getItem('uitheme');
+      return THEMES.indexOf(stored) >= 0 ? stored : 'dark';
+    } catch (e) { return 'dark'; }
   }
 
-  function applyPalette(name) {
-    PALETTES.forEach(p => root.classList.remove('pal-' + p));
-    if (name !== 'green') root.classList.add('pal-' + name);
-    try { localStorage.setItem('palette', name); } catch (e) {}
+  function applyTheme(name) {
+    THEMES.forEach(t => root.classList.remove('theme-' + t));
+    if (name !== 'dark') root.classList.add('theme-' + name);
+    try { localStorage.setItem('uitheme', name); } catch (e) {}
     const label = document.querySelector('.palette-picker-name');
     if (label) label.textContent = name;
   }
@@ -69,16 +69,16 @@
     const btn = document.createElement('button');
     btn.className = 'palette-picker';
     btn.type = 'button';
-    btn.setAttribute('aria-label', 'Cycle accent color palette (preview)');
-    btn.innerHTML = '<span class="palette-picker-dot"></span><span class="palette-picker-name">' + currentPalette() + '</span>';
+    btn.setAttribute('aria-label', 'Cycle UI theme (preview)');
+    btn.innerHTML = '<span class="palette-picker-dot"></span><span class="palette-picker-name">' + currentTheme() + '</span>';
     btn.addEventListener('click', function () {
-      const idx = PALETTES.indexOf(currentPalette());
-      applyPalette(PALETTES[(idx + 1) % PALETTES.length]);
+      const idx = THEMES.indexOf(currentTheme());
+      applyTheme(THEMES[(idx + 1) % THEMES.length]);
     });
     document.body.appendChild(btn);
   }
 
-  applyPalette(currentPalette());
+  applyTheme(currentTheme());
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initPicker);
