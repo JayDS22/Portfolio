@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T14:44:24+00:00",
+  "generated_at": "2026-12-23T14:34:09+00:00",
   "user": "JayDS22",
   "domain_count": 9,
   "repo_count": 84,
@@ -235,6 +235,19 @@
       "description": "Built an End to End Data Science project to analyze the risk of Fraud transactions and create a predictive model to prevent it.",
       "url": "https://github.com/JayDS22/Risk-Analytics-Fraud-Detection",
       "updated_at": "2023-09-25T08:31:45Z"
+    },
+    {
+      "id": "repo:rust-inference-router",
+      "name": "rust inference router",
+      "type": "repo",
+      "domain": "llm-agents",
+      "color": "#22d3ee",
+      "val": 7,
+      "stars": 1,
+      "language": "Rust",
+      "description": "Prefix-cache-aware LLM inference request router. Rust port of NVIDIA Dynamo's KV-router subsystem. tokio + tonic + prefix radix tree + consistent-hash fallback.",
+      "url": "https://github.com/JayDS22/rust-inference-router",
+      "updated_at": "2026-12-22T18:51:35Z"
     },
     {
       "id": "repo:Search-Relevance-and-Ranking-System",
@@ -1095,19 +1108,6 @@
       "updated_at": "2026-09-21T18:26:17Z"
     },
     {
-      "id": "repo:rust-inference-router",
-      "name": "rust inference router",
-      "type": "repo",
-      "domain": "llm-agents",
-      "color": "#22d3ee",
-      "val": 3,
-      "stars": 0,
-      "language": "Rust",
-      "description": "Prefix-cache-aware LLM inference request router. Rust port of NVIDIA Dynamo's KV-router subsystem. tokio + tonic + prefix radix tree + consistent-hash fallback.",
-      "url": "https://github.com/JayDS22/rust-inference-router",
-      "updated_at": "2026-10-19T22:08:32Z"
-    },
-    {
       "id": "repo:Space-Image-Detection-pipeline",
       "name": "Space Image Detection pipeline",
       "type": "repo",
@@ -1212,6 +1212,10 @@
     {
       "source": "repo:Risk-Analytics-Fraud-Detection",
       "target": "domain:quant-finance"
+    },
+    {
+      "source": "repo:rust-inference-router",
+      "target": "domain:llm-agents"
     },
     {
       "source": "repo:Search-Relevance-and-Ranking-System",
@@ -1475,10 +1479,6 @@
     },
     {
       "source": "repo:replit-agent-bench",
-      "target": "domain:llm-agents"
-    },
-    {
-      "source": "repo:rust-inference-router",
       "target": "domain:llm-agents"
     },
     {
