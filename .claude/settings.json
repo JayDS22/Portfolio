@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f .claude/last-review.txt && { echo; echo '=== Weekly portfolio review (from the Monday cron) ==='; cat .claude/last-review.txt; echo '==='; echo; } || true"
+          }
+        ]
+      }
+    ]
+  }
+}
