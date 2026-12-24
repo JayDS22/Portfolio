@@ -1,0 +1,61 @@
+name: Chapter Mobile Check
+
+on:
+  pull_request:
+    paths:
+      - 'post/chapter-*/**'
+      - 'css/modern.css'
+  workflow_dispatch:
+
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start local server
+        run: |
+          python3 -m http.server 4000 > /tmp/server.log 2>&1 &
+          sleep 2
+          curl -sf http://127.0.0.1:4000/ > /dev/null
+
+      - name: Screenshot changed chapters at mobile viewport
+        run: |
+          changed=$(git diff --name-only ${{ github.event.pull_request.base.sha || 'HEAD~1' }} HEAD | grep -E '^post/chapter-[0-9]+/index\.html$' || true)
+          if [ -z "$changed" ]; then
+            echo "No chapter pages changed"
+            exit 0
+          fi
+          mkdir -p /tmp/screenshots
+          for file in $changed; do
+            slug=$(echo "$file" | sed -E 's|post/(chapter-[0-9]+)/index\.html|\1|')
+            node -e "
+              const {chromium} = require('playwright');
+              (async () => {
+                const b = await chromium.launch();
+                const c = await b.newContext({ viewport: { width: 375, height: 812 } });
+                const p = await c.newPage();
+                await p.goto('http://127.0.0.1:4000/post/${slug}/', { waitUntil: 'networkidle', timeout: 25000 });
+                await p.screenshot({ path: '/tmp/screenshots/${slug}-mobile.png', fullPage: true });
+                await b.close();
+              })();
+            "
+            echo "shot: ${slug}"
+          done
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: chapter-mobile-screenshots
+          path: /tmp/screenshots/
+          retention-days: 30

@@ -1,6 +1,7 @@
 .DS_Store
 .claude/settings.local.json
 .claude/*.log
+.claude/last-review.txt
 plan
 *.bak
 CLAUDE.md

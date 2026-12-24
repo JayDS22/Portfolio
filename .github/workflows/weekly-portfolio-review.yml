@@ -1,0 +1,48 @@
+name: Weekly Portfolio Review
+
+on:
+  schedule:
+    - cron: '0 12 * * MON'   # Mondays 12:00 UTC
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: 'Run in backfill mode (first-time, top 10 repos only)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run weekly review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.backfill }}" = "true" ]; then
+            python scripts/weekly_portfolio_review.py --backfill
+          else
+            python scripts/weekly_portfolio_review.py
+          fi
+
+      - name: Commit state + decision log if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/.repo-review-state.json scripts/decision-log.md data/digests/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: weekly portfolio-review state update"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
